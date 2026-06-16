@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>A-Frame VR Room - Headset</title>
+
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <script src="12A.js?v=31"></script>
+  <script src="vr-gaze.js?v=31"></script>
+  <link rel="stylesheet" href="style.css?v=31" />
+</head>
+<body>
+<a-scene
+  background="color: #87ceeb"
+  renderer="antialias: false; colorManagement: true; precision: mediump; powerPreference: high-performance"
+  vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false"
+  vr-headset-start="x: -0.95; y: 1.0; z: 0.75; yaw: 90"
+  mobile-stereo-headset="ipd: 0.064; pixelRatio: 1; moveSpeed: 1.15"
+  vr-performance-adapter="mobilePixelRatio: 1; desktopPixelRatio: 1.25; vrPixelRatio: 1"
+  data-no-mobile-controls
+>
+  <a-assets timeout="60000">
+    <a-asset-item
+      id="roomModel"
+      crossorigin="anonymous"
+      src="https://vr-room-assets.oss-cn-beijing.aliyuncs.com/room.glb?v=22">
+    </a-asset-item>
+    <a-asset-item id="markModel" src="./assets/mark.glb"></a-asset-item>
+  </a-assets>
+
+  <a-light type="ambient" intensity="0.6"></a-light>
+  <a-light type="directional" position="-6 8 4" intensity="0.9" color="#ffffff"></a-light>
+  <a-sky color="#87ceeb" radius="500"></a-sky>
+
+  <a-entity id="rig" position="-0.95 1.0 0.75" rotation="0 90 0">
+    <a-camera
+      id="cam"
+      look-controls="pointerLockEnabled: false; touchEnabled: false; magicWindowTrackingEnabled: true"
+      wasd-controls="enabled: false"
+      simple-collision="radius: 0.22">
+      <a-entity
+        cursor="fuse: true; fuseTimeout: 2000"
+        raycaster="objects: .clickable; far: 20"
+        position="0 0 -1"
+        geometry="primitive: ring; radiusInner: 0.015; radiusOuter: 0.025"
+        material="color: white; shader: flat"
+        cursor-depth-fix="defaultDistance: 1; offset: 0.015"
+        animation__fusing="property: scale; startEvents: fusing; from: 1 1 1; to: 0.3 0.3 0.3; dur: 2000"
+        animation__leave="property: scale; startEvents: mouseleave; from: 0.3 0.3 0.3; to: 1 1 1; dur: 300">
+      </a-entity>
+    </a-camera>
+  </a-entity>
+
+  <a-entity
+    id="room"
+    gltf-model="#roomModel"
+    door-manager
+    prop-manager
+    carry-manager
+    pickup-manager
+    tv-manager
+    whack-mole-manager
+    alarm-manager
+    audio-manager
+    light-switch-manager
+    round-bulb-switch-manager
+    pink-bulbs-switch-manager
+    vr-tv-start="screenName: screem; eyeHeight: 1.0; maxDistance: 8"
+    teleport-manager="markScale: 0.97; markY: 0; fuseDur: 2000; moveDur: 1200"
+    position="0 0 0"
+    rotation="0 0 0"
+    scale="1 1 1">
+  </a-entity>
+
+  <a-entity id="outdoor-town" outdoor-town></a-entity>
+
+  <a-entity position="2.4 0 -0.7" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="0.95 0 -0.8" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-0.95 0 -0.8" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-0.95 0 0" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-0.95 0 0.75" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="0.94 0 0.75" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="0.94 0 1.7" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="0.94 0 3.15" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="2.4 0 0.758" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="2.4 0 -1.8" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="2.85 0 -2.05" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="0.95 0 -1.8" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-0.25 0 -1.8" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-2.5 0 0" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-2.5 0 -1.16" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-3.95 0 -1.16" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-2.5 0 0.7" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-4.15 0 0" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-4.15 0 0.7" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-4.15 0 2.5" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-2.436 0 2.5" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="3.23 0 -0.02" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="4.48 0 -0.02" data-safe-target="4.95 0 -0.02" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="4.48 0 -0.85" data-safe-target="4.95 0 -0.85" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="4.48 0 -1.6" data-safe-target="4.95 0 -1.45" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="5 0 -1.6" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="4.48 0 0.85" data-safe-target="4.95 0 0.7" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="5.75 0 0.85" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="5.75 0 -0.35" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="6.9 0 -1" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="6.85 0 -2" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="6.51 0 -1.6" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="7.12 0 1.05" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="7.4 0 -0.02" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="8.73 0 -0.02" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="8.73 0 -0.668" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="9.6 0 0.47" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="8.73 0 0.47" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="9.2 0 -0.4" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="9.515 0 -0.73" gltf-model="#markModel" smooth-teleport></a-entity>
+
+  <a-entity position="2.1 0 7.15" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="0 0 8.65" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="-28 0 17.1" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="8.2 0 17.1" gltf-model="#markModel" smooth-teleport></a-entity>
+  <a-entity position="18 0 27" gltf-model="#markModel" smooth-teleport></a-entity>
+</a-scene>
+
+<script>
+  function unlockAudio() {
+    if (window._sharedAudioCtx) {
+      try { window._sharedAudioCtx.resume(); } catch (e) {}
+      return;
+    }
+    try {
+      window._sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      window._sharedAudioCtx.resume();
+    } catch (e) {}
+  }
+  document.addEventListener("click", unlockAudio, { once: true });
+  document.addEventListener("touchstart", unlockAudio, { once: true });
+</script>
+</body>
+</html>
